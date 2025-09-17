@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  prodigiosovolcan:
+    build: .
+    container_name: prodigiosovolcan
+    ports:
+      - "9778:9778"
+    environment:
+      - PORT=9778
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - GOOGLE_CALLBACK_URL=${GOOGLE_CALLBACK_URL}
+      - SESSION_SECRET=${SESSION_SECRET}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

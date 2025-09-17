@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Prueba SSO - Inicio</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(to right, #f0f4f7, #d9e2ec);
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    /* Logo */
+    .logo {
+      width: 120px;          /* Ajusta tamaño según necesites */
+      margin-bottom: 20px;
+    }
+
+    /* Botón Google */
+    .google-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 20px;
+      background-color: #4285F4;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .google-btn:hover {
+      background-color: #3367D6;
+      transform: scale(1.05);
+    }
+
+    .google-btn::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg') no-repeat center;
+      background-size: contain;
+      margin-right: 10px;
+    }
+
+    a {
+      color: #4285F4;
+      text-decoration: none;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <img src="/imagenes/logo.png" alt="Logo de la empresa" class="logo">
+
+    <h1>Bienvenido a la prueba de selección</h1>
+
+    <% if (!user) { %>
+      <p>Inicia sesión con tu cuenta de Google para continuar</p>
+      <a href="/auth/google" class="google-btn">Iniciar sesión con Google</a>
+    <% } else { %>
+      <a href="/profile">Ir a mi perfil</a>
+      <br/>
+      <a href="/logout">Cerrar sesión</a>
+    <% } %>
+  </div>
+</body>
+</html>
